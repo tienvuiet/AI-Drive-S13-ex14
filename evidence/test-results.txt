@@ -1,0 +1,44 @@
+> npm test
+> node --test
+
+▶ Booking API
+  ✔ creates a single booking and reflects it in bookings and room availability
+  ✔ rejects invalid booking payloads with 400
+  ✔ rejects overlapping bookings in the same room but allows adjacent slots and other rooms
+  ✔ handles weekly recurring bookings, validation, and partial conflicts
+  ✔ cancels a booking by status and frees the slot for re-booking
+  ✔ cancels following occurrences in a weekly series
+  ✔ returns 404 when cancelling a non-existent booking
+  ✔ (1) allows cancelling a booking that starts in the future
+  ✔ (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked
+  ✔ (3) cancelling following occurrences only cancels unstarted occurrences
+  ✔ returns 404 when rescheduling a non-existent booking
+  ✔ rejects invalid time ranges when rescheduling with 400
+  ✔ rejects rescheduling a cancelled booking with 409 and keeps original times
+  ✔ rejects rescheduling a past or ongoing booking with 409 and keeps original times
+✔ Booking API (1442.3487ms)
+▶ date helpers
+  ✔ formatDateVN converts YYYY-MM-DD to DD/MM/YYYY
+  ✔ formatDateVN handles empty or non-ISO values gracefully
+  ✔ addDaysISO adds days across month and year boundaries
+  ✔ generateWeeklyDates returns weekly ISO dates for the given week count
+  ✔ isBookingNotStarted checks future date and same-day start time
+  ✔ isValidTimeRange validates HH:MM format and endTime > startTime
+  ✔ reads the current time as Vietnam time on any machine
+✔ date helpers (11.2951ms)
+▶ Booking API safety
+  ✔ answers 400 and stays alive on broken JSON
+  ✔ rejects a title made of spaces only
+  ✔ rejects a date that does not exist
+  ✔ rejects a room that does not exist
+  ✔ moves a booking to a free time
+  ✔ refuses to move a booking onto another one
+✔ Booking API safety (718.2731ms)
+ℹ tests 27
+ℹ suites 3
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1760.6397
